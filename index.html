@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar: So vs Such</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-full font-sans antialiased text-slate-800">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full bg-white border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2.5 bg-indigo-600 rounded-xl text-white shadow-md shadow-indigo-100">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Grammar: So vs Such</h1>
+                        <p class="text-xs sm:text-sm font-medium text-indigo-600">Pre-Intermediate</p>
+                    </div>
+                </div>
+                
+                <!-- Tab Switching Navigation -->
+                <nav class="flex space-x-2 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+                    <button id="btn-tab-lesson" onclick="switchTab('lesson')" class="flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-white text-indigo-700 shadow-sm">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Lesson</span>
+                    </button>
+                    <button id="btn-tab-practice" onclick="switchTab('practice')" class="flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-pen-fancy"></i>
+                        <span>Practice</span>
+                    </button>
+                    <button id="btn-tab-teacher" onclick="openTeacherAuthModal()" class="flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 border border-transparent hover:border-slate-200">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Teacher Panel</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Live Connection State Header -->
+        <div class="mb-6 flex justify-end items-center text-xs text-slate-400">
+            <div id="db-status-badge" class="flex items-center space-x-1.5 bg-slate-100 px-3 py-1.5 rounded-full font-medium">
+                <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+                <span id="db-status-text">Connecting to service...</span>
+            </div>
+        </div>
+
+        <!-- ================= TAB 1: LESSON ================= -->
+        <section id="tab-lesson" class="space-y-8">
+            <!-- Cambridge Guide Introduction -->
+            <div class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-2xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="px-3 py-1 bg-indigo-500/30 text-indigo-200 text-xs font-semibold tracking-wider rounded-full uppercase">Grammar Focus</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 leading-tight">Mastering So and Such</h2>
+                    <p class="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
+                        We use <strong class="text-indigo-300 font-semibold">so</strong> and <strong class="text-indigo-300 font-semibold">such</strong> to add emphasis, make descriptions stronger, or show cause and effect. However, they follow completely different grammatical rules in English. Let’s learn when to use each with clear patterns and visual examples!
+                    </p>
+                </div>
+            </div>
+
+            <!-- The Ultimate Rules Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- SO Rulebook -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-lg shadow-sm">so</div>
+                        <h3 class="text-xl font-bold text-slate-900">Rule Group 1: Using "So"</h3>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">"So" is generally paired directly with adjectives, adverbs, or quantifiers to intensify them.</p>
+
+                    <div class="space-y-4">
+                        <!-- Rule Card 1 -->
+                        <div class="p-4 bg-sky-50/50 rounded-xl border border-sky-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                <span>so + Adjective / Adverb</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Modifies state descriptions or actions directly.</p>
+                            <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">The tea is <strong class="text-sky-600 font-bold">so</strong> hot!</span>
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">You walk <strong class="text-sky-600 font-bold">so</strong> quickly.</span>
+                            </div>
+                        </div>
+
+                        <!-- Rule Card 2 -->
+                        <div class="p-4 bg-sky-50/50 rounded-xl border border-sky-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                <span>so + Quantifier (many / much / few / little)</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Modifies quantities (countable or uncountable).</p>
+                            <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100"><strong class="text-sky-600 font-bold">so</strong> many friends</span>
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100"><strong class="text-sky-600 font-bold">so</strong> much noise</span>
+                            </div>
+                        </div>
+
+                        <!-- Rule Card 3 -->
+                        <div class="p-4 bg-sky-50/50 rounded-xl border border-sky-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                <span>so... that (Results)</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Expresses a reaction or consequence.</p>
+                            <p class="mt-2 text-xs text-slate-700 italic bg-white p-2 rounded-md border border-slate-100">
+                                "The movie was <strong class="text-sky-600">so</strong> boring <strong class="text-indigo-600">that</strong> I fell asleep."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUCH Rulebook -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold text-lg shadow-sm">such</div>
+                        <h3 class="text-xl font-bold text-slate-900">Rule Group 2: Using "Such"</h3>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">"Such" is always associated with noun phrases. Think of it as introducing or intensifying a noun.</p>
+
+                    <div class="space-y-4">
+                        <!-- Rule Card 1 -->
+                        <div class="p-4 bg-violet-50/50 rounded-xl border border-violet-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                                <span>such + a / an + (Adjective) + Singular Countable Noun</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Requires an article 'a' or 'an' before an adjective.</p>
+                            <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">She is <strong class="text-violet-600 font-bold">such</strong> a sweet girl.</span>
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">It was <strong class="text-violet-600 font-bold">such</strong> an easy test.</span>
+                            </div>
+                        </div>
+
+                        <!-- Rule Card 2 -->
+                        <div class="p-4 bg-violet-50/50 rounded-xl border border-violet-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                                <span>such + (Adjective) + Plural / Uncountable Noun</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">No article is used for plurals or things you cannot count.</p>
+                            <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">They are <strong class="text-violet-600 font-bold">such</strong> nice neighbors.</span>
+                                <span class="bg-white text-slate-700 px-2.5 py-1 rounded-md border border-slate-100">It was <strong class="text-violet-600 font-bold">such</strong> terrible weather.</span>
+                            </div>
+                        </div>
+
+                        <!-- Rule Card 3 -->
+                        <div class="p-4 bg-violet-50/50 rounded-xl border border-violet-100/50">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                                <span>such... that (Results)</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Expresses a reaction linked to a noun description.</p>
+                            <p class="mt-2 text-xs text-slate-700 italic bg-white p-2 rounded-md border border-slate-100">
+                                "It was <strong class="text-violet-600">such</strong> a hot day <strong class="text-indigo-600">that</strong> the lake dried up."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Grammar Comparison Table -->
+            <div class="bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-list-check text-indigo-500"></i>
+                    <span>Quick Grammar Summary</span>
+                </h3>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                                <th class="py-3 px-4">Pattern Structure</th>
+                                <th class="py-3 px-4">Modifiers</th>
+                                <th class="py-3 px-4">Example Sentence</th>
+                                <th class="py-3 px-4">Common Pitfall</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-3.5 px-4 font-mono font-bold text-xs text-sky-600">so + adjective</td>
+                                <td class="py-3.5 px-4 text-slate-600">Adjectives alone</td>
+                                <td class="py-3.5 px-4 text-slate-700">He is <span class="font-bold">so kind</span>.</td>
+                                <td class="py-3.5 px-4 text-red-500 text-xs italic">Incorrect: "He is such kind."</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4 font-mono font-bold text-xs text-violet-600">such + a/an + adj + noun</td>
+                                <td class="py-3.5 px-4 text-slate-600">Singular countable noun phrase</td>
+                                <td class="py-3.5 px-4 text-slate-700">He is <span class="font-bold">such a kind boy</span>.</td>
+                                <td class="py-3.5 px-4 text-red-500 text-xs italic">Incorrect: "He is so kind boy."</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4 font-mono font-bold text-xs text-sky-600">so + quantifier</td>
+                                <td class="py-3.5 px-4 text-slate-600">much, many, few, little</td>
+                                <td class="py-3.5 px-4 text-slate-700">We have <span class="font-bold">so much homework</span>.</td>
+                                <td class="py-3.5 px-4 text-red-500 text-xs italic">Incorrect: "We have such much homework."</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4 font-mono font-bold text-xs text-violet-600">such + plural noun</td>
+                                <td class="py-3.5 px-4 text-slate-600">Plural nouns</td>
+                                <td class="py-3.5 px-4 text-slate-700">They are <span class="font-bold">such fast runners</span>.</td>
+                                <td class="py-3.5 px-4 text-red-500 text-xs italic">Incorrect: "They are so fast runners."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Interactive Lesson Checkpoint (Mini Game) -->
+            <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-1.5 bg-indigo-100 text-indigo-700 rounded-lg">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Interactive Concept Check</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-6">Test yourself with these quick-swipe checkpoints before proceeding to the actual graded practice!</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Concept 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-slate-100 rounded text-slate-600">Checkpoint 1</span>
+                            <p class="text-base font-semibold text-slate-800 mt-2.5">"I have got ______ little money left!"</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex space-x-2">
+                                <button onclick="checkCheckpoint(this, 'so', 'Correct! &quot;Little&quot; is a quantifier. We always pair so + quantifiers (so much, so little).')" class="flex-1 py-1.5 text-xs font-medium border border-slate-200 hover:border-indigo-200 rounded-lg transition-colors hover:bg-indigo-50">Choose: so</button>
+                                <button onclick="checkCheckpoint(this, 'such', 'Incorrect! Although money is a noun phrase, &quot;little&quot; here represents quantity. Use &quot;so&quot;.')" class="flex-1 py-1.5 text-xs font-medium border border-slate-200 hover:border-indigo-200 rounded-lg transition-colors hover:bg-indigo-50">Choose: such</button>
+                            </div>
+                            <p class="checkpoint-feedback text-xs mt-3 hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- Concept 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold px-2 py-1 bg-slate-100 rounded text-slate-600">Checkpoint 2</span>
+                            <p class="text-base font-semibold text-slate-800 mt-2.5">"It was ______ a strange sound."</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex space-x-2">
+                                <button onclick="checkCheckpoint(this, 'so', 'Incorrect! There is an article &quot;a&quot; before the adjective. We must use &quot;such a&quot;.')" class="flex-1 py-1.5 text-xs font-medium border border-slate-200 hover:border-indigo-200 rounded-lg transition-colors hover:bg-indigo-50">Choose: so</button>
+                                <button onclick="checkCheckpoint(this, 'such', 'Correct! &quot;a strange sound&quot; is a singular countable noun phrase. Use &quot;such a&quot;.')" class="flex-1 py-1.5 text-xs font-medium border border-slate-200 hover:border-indigo-200 rounded-lg transition-colors hover:bg-indigo-50">Choose: such</button>
+                            </div>
+                            <p class="checkpoint-feedback text-xs mt-3 hidden"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <button onclick="switchTab('practice')" class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-md transition-colors">
+                        <span>Go to Graded Quiz</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: PRACTICE & QUIZ ================= -->
+        <section id="tab-practice" class="hidden space-y-8">
+            <!-- Student Setup Card (Enter Name first) -->
+            <div id="quiz-setup-card" class="bg-white border border-slate-100 rounded-2xl p-6 sm:p-10 shadow-sm max-w-xl mx-auto text-center space-y-6">
+                <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-sm">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Are you ready to test your knowledge?</h3>
+                    <p class="text-sm text-slate-500">Please enter your name to start the 20-question challenge. Your score will be collected for your teacher.</p>
+                </div>
+                
+                <div class="space-y-4 max-w-sm mx-auto">
+                    <div>
+                        <label for="student-name" class="block text-xs font-semibold text-slate-500 uppercase text-left mb-1">Your Full Name</label>
+                        <input type="text" id="student-name" placeholder="E.g. John Doe" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                    </div>
+                    <button id="btn-start-quiz" onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm py-3 rounded-xl shadow-md transition-colors flex items-center justify-center space-x-2">
+                        <span>Start Challenge</span>
+                        <i class="fa-solid fa-rocket"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Graded Quiz Active View (Hidden until named entered) -->
+            <div id="quiz-active-card" class="hidden bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-6">
+                <!-- Quiz Progress Bar -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-xs text-slate-500 font-semibold">
+                        <span id="quiz-progress-label">Question 1 of 20</span>
+                        <span id="quiz-progress-pct">5% Completed</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Active Question Box -->
+                <div class="bg-slate-50 border border-slate-100 rounded-xl p-6 text-center">
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-widest">Select the Correct Option</span>
+                    <h4 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 mt-2 leading-relaxed">It was ___ a beautiful day that we went out.</h4>
+                </div>
+
+                <!-- Answer Grid Options -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="quiz-options">
+                    <!-- Javascript Will Populate Option Buttons Here dynamically -->
+                </div>
+
+                <!-- Action Button Controls -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button id="btn-prev-question" onclick="prevQuestion()" class="flex items-center space-x-2 text-slate-500 hover:text-slate-800 font-semibold text-sm px-4 py-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Previous</span>
+                    </button>
+                    <button id="btn-next-question" onclick="nextQuestion()" class="flex items-center space-x-2 text-indigo-600 hover:text-indigo-800 font-semibold text-sm px-4 py-2 rounded-lg transition-colors">
+                        <span>Skip / Next</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Graded Quiz Score Screen (Hidden until finished) -->
+            <div id="quiz-result-card" class="hidden bg-white border border-slate-100 rounded-2xl p-6 sm:p-10 shadow-sm max-w-3xl mx-auto text-center space-y-8">
+                <div>
+                    <span class="inline-block p-4 bg-indigo-50 text-indigo-600 rounded-full text-3xl mb-4">
+                        <i class="fa-solid fa-square-poll-vertical animate-bounce"></i>
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Quiz Completed!</h3>
+                    <p class="text-slate-500 mt-1">Excellent effort, <span id="result-student-name" class="font-bold text-indigo-600">Student</span>!</p>
+                </div>
+
+                <!-- Visual Score Summary -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto">
+                    <div class="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100/50">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase">Your Score</span>
+                        <span id="result-score" class="text-3xl font-extrabold text-indigo-700 mt-1">15/20</span>
+                    </div>
+                    <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-100/50">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase">Percentage</span>
+                        <span id="result-pct" class="text-3xl font-extrabold text-emerald-700 mt-1">75%</span>
+                    </div>
+                    <div class="bg-sky-50/50 p-5 rounded-2xl border border-sky-100/50">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase">Grade Scale</span>
+                        <span id="result-scale" class="text-3xl font-extrabold text-sky-700 mt-1">Good</span>
+                    </div>
+                </div>
+
+                <!-- Action Retake Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onclick="restartQuiz()" class="px-6 py-2.5 text-slate-600 border border-slate-200 hover:bg-slate-50 font-semibold text-sm rounded-xl transition-all">
+                        <i class="fa-solid fa-rotate"></i> Retake Quiz
+                    </button>
+                    <button onclick="toggleMistakes()" id="btn-toggle-mistakes" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl transition-all">
+                        <i class="fa-solid fa-eye"></i> Show Review Sheet
+                    </button>
+                </div>
+
+                <!-- Mistakes Breakdown Sheet -->
+                <div id="mistakes-sheet" class="hidden text-left border-t border-slate-100 pt-6 space-y-4">
+                    <h4 class="text-lg font-bold text-slate-900">Complete Quiz Breakdown</h4>
+                    <p class="text-xs text-slate-500">Go over your responses and correct any misconceptions.</p>
+                    
+                    <div class="space-y-3 max-h-96 overflow-y-auto pr-2 custom-scrollbar" id="mistakes-list-container">
+                        <!-- Instantiated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: TEACHER PANEL ================= -->
+        <section id="tab-teacher" class="hidden space-y-8">
+            <!-- Summary stats widget -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Submissions</span>
+                        <span id="stat-total-subs" class="text-2xl font-extrabold text-slate-950">0</span>
+                    </div>
+                </div>
+                <!-- Stat Card 2 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Average Score</span>
+                        <span id="stat-avg-score" class="text-2xl font-extrabold text-slate-950">0%</span>
+                    </div>
+                </div>
+                <!-- Stat Card 3 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Highest Score</span>
+                        <span id="stat-high-score" class="text-2xl font-extrabold text-slate-950">0/20</span>
+                    </div>
+                </div>
+                <!-- Stat Card 4 -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-sky-50 text-sky-600 rounded-xl text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Class Performance</span>
+                        <span id="stat-class-grade" class="text-2xl font-extrabold text-slate-950">N/A</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Performance Ledger -->
+            <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Graded Quiz Submissions</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Real-time sync ledger tracking student score records.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- Search Box -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="teacher-search" oninput="renderSubmissionsTable()" placeholder="Filter student..." class="pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Reset Data Protected -->
+                        <button onclick="promptResetLedger()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Clear Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Ledger Grid -->
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-400 text-xs font-semibold uppercase border-b border-slate-100">
+                                <th class="py-3 px-6">Timestamp</th>
+                                <th class="py-3 px-6">Student Name</th>
+                                <th class="py-3 px-6">Grade / Fraction</th>
+                                <th class="py-3 px-6">Percentage Accuracy</th>
+                                <th class="py-3 px-6 text-right">Review Answers</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-scores-tbody" class="text-sm divide-y divide-slate-100">
+                            <!-- Injected dynamically -->
+                            <tr class="text-center text-slate-400 py-10">
+                                <td colspan="5" class="py-8 text-xs font-medium">No submission records yet. Try submitting a quiz!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODALS & POPUPS ================= -->
+
+    <!-- Teacher Security Password Gate Modal -->
+    <div id="teacher-auth-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-sm shadow-2xl relative animate-all duration-300">
+            <button onclick="closeTeacherAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center space-y-4">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl mx-auto shadow-sm">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Protected Teacher Space</h3>
+                    <p class="text-xs text-slate-500 mt-1">Please enter the teacher security key to authorize access.</p>
+                </div>
+                
+                <div class="space-y-3 text-left">
+                    <div>
+                        <input type="password" id="teacher-password" placeholder="••••••••" class="w-full px-4 py-2.5 text-center text-lg font-bold tracking-widest border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <p id="teacher-auth-error" class="hidden text-xs text-rose-500 text-center mt-2 font-semibold">Incorrect password. Please try again.</p>
+                    </div>
+                    <button onclick="verifyTeacherPassword()" class="w-full bg-slate-950 hover:bg-slate-900 text-white font-semibold text-sm py-2.5 rounded-xl transition-all">
+                        Validate Key
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Performance Drawer Modal -->
+    <div id="student-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-2xl shadow-2xl max-h-[85vh] flex flex-col relative">
+            <button onclick="closeStudentDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-slate-900" id="detail-modal-title">Student Breakdown</h3>
+                <p class="text-xs text-slate-500">Detailed question log for individual diagnostic assistance.</p>
+            </div>
+            
+            <!-- List Body scrollable -->
+            <div class="flex-grow overflow-y-auto pr-2 custom-scrollbar space-y-3" id="detail-modal-body">
+                <!-- Javascript Injection of individual answers -->
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-slate-100 flex justify-end">
+                <button onclick="closeStudentDetailModal()" class="px-5 py-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors">
+                    Close Sheet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom alert message box (instead of using block browser alert) -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-icon" class="text-indigo-400"><i class="fa-solid fa-info-circle"></i></div>
+        <p id="toast-text" class="font-medium"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-500">&copy; GIA School!</p>
+            <p class="text-xs text-slate-400">Designed with excellence for ESL students globally.</p>
+        </div>
+    </footer>
+
+    <!-- ================= FIRESTORE + LOGIC SCRIPT ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global application and data states
+        let databaseOnline = false;
+        let dbRef = null;
+        let appUniqueId = 'so-vs-such-lesson';
+        let submissionList = []; // Array containing all student performances
+
+        // Try getting app context from environment variables
+        const appId = typeof __app_id !== 'undefined' ? __app_id : appUniqueId;
+        const rawFirebaseConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+
+        // Fallback Mock Local Memory Storage configuration
+        let localSubmissionBacklog = [];
+
+        // Dynamic 20 Quiz Questions Bank
+        const questionBank = [
+            { id: 1, sentence: "It was ______ a beautiful day that we decided to go to the beach.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'a beautiful day' is a singular countable noun phrase (such + a + adjective + noun)." },
+            { id: 2, sentence: "The music in the restaurant was ______ loud that we couldn't hear each other speak.", options: ["so", "such"], correct: "so", explanation: "We use 'so' directly before the adjective 'loud' (so + adjective)." },
+            { id: 3, sentence: "They are ______ nice people. They are always helping everyone.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'nice people' is a plural noun phrase (such + adjective + plural noun)." },
+            { id: 4, sentence: "Why are you driving ______ fast? Please slow down!", options: ["so", "such"], correct: "so", explanation: "We use 'so' directly before the adverb 'fast' (so + adverb)." },
+            { id: 5, sentence: "I have ______ many things to do today that I can't meet you.", options: ["so", "such"], correct: "so", explanation: "We always use 'so' with quantifiers like many, much, few, and little." },
+            { id: 6, sentence: "She has got ______ a sweet voice. She should be a professional singer.", options: ["so", "such"], correct: "such", explanation: "We use 'such' with singular countable noun phrases involving 'a' (such + a + adjective + noun)." },
+            { id: 7, sentence: "It was ______ bad weather that we stayed indoors all weekend.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'bad weather' is an uncountable noun phrase (such + adjective + uncountable noun)." },
+            { id: 8, sentence: "The film was ______ boring that I fell asleep halfway through.", options: ["so", "such"], correct: "so", explanation: "We use 'so' because 'boring' is a standalone adjective (so + adjective)." },
+            { id: 9, sentence: "I've never seen ______ a messy bedroom in my entire life!", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'a messy bedroom' is a singular countable noun phrase." },
+            { id: 10, sentence: "There was ______ much traffic on the highway that we arrived late.", options: ["so", "such"], correct: "so", explanation: "We always use 'so' with the quantifier 'much' (so much)." },
+            { id: 11, sentence: "They had ______ many problems to solve that they postponed the launch.", options: ["so", "such"], correct: "so", explanation: "We use 'so' with quantifiers like 'many' (so many)." },
+            { id: 12, sentence: "It was ______ an expensive car that they had to get a bank loan.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'an expensive car' is a singular countable noun phrase." },
+            { id: 13, sentence: "The teacher speaks English ______ quickly that it is hard to follow.", options: ["so", "such"], correct: "so", explanation: "We use 'so' because 'quickly' is an adverb (so + adverb)." },
+            { id: 14, sentence: "I didn't know you had ______ a big house! How beautiful!", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'a big house' is a singular countable noun phrase." },
+            { id: 15, sentence: "The sea was ______ cold that we couldn't swim at all.", options: ["so", "such"], correct: "so", explanation: "We use 'so' because 'cold' is a standalone adjective (so + adjective)." },
+            { id: 16, sentence: "She is ______ a smart student. She understands everything instantly.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'a smart student' is a singular countable noun phrase." },
+            { id: 17, sentence: "There is ______ little food left in the fridge that we must buy groceries.", options: ["so", "such"], correct: "so", explanation: "We always use 'so' with quantifiers like 'little' (so little)." },
+            { id: 18, sentence: "It is ______ a pity that you cannot come to the birthday party.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'a pity' behaves as a singular noun phrase (such + a + noun)." },
+            { id: 19, sentence: "I'm ______ glad to see you! It has been years.", options: ["so", "such"], correct: "so", explanation: "We use 'so' directly with the adjective 'glad' (so + adjective)." },
+            { id: 20, sentence: "They have been ______ great friends to me during hard times.", options: ["so", "such"], correct: "such", explanation: "We use 'such' because 'great friends' is a plural noun phrase (such + adjective + plural noun)." }
+        ];
+
+        // Active State of Current Student Quiz Session
+        let activeStudentName = '';
+        let currentQuestionIdx = 0;
+        let studentAnswers = []; // Array of answers entered: { questionId: x, selected: '', isCorrect: bool }
+
+        async function initializeDatabaseConnection() {
+            const statusBadge = document.getElementById('db-status-badge');
+            const statusText = document.getElementById('db-status-text');
+
+            if (!rawFirebaseConfig) {
+                console.warn("No firebase credentials provided. Running in high-fidelity local emulation mode!");
+                setDatabaseFallbackState("Demo Mode (Offline)");
+                return;
+            }
+
+            try {
+                const firebaseConfig = JSON.parse(rawFirebaseConfig);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                dbRef = getFirestore(app);
+
+                // Authenticating securely per RULE 3
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        databaseOnline = true;
+                        statusBadge.className = "flex items-center space-x-1.5 bg-emerald-50 px-3 py-1.5 rounded-full font-medium text-emerald-600";
+                        statusText.innerHTML = `<i class="fa-solid fa-cloud"></i> <span>Connected to Cloud DB</span>`;
+                        // Setup Realtime Sync Subscription
+                        subscribeToRealtimeSubmissions();
+                    } else {
+                        setDatabaseFallbackState("Auth Failure (Demo)");
+                    }
+                });
+
+            } catch (err) {
+                console.error("Firebase startup aborted due to configuration errors. Falling back to emulation mode: ", err);
+                setDatabaseFallbackState("Emulator Mode");
+            }
+        }
+
+        function setDatabaseFallbackState(msg) {
+            databaseOnline = false;
+            const statusBadge = document.getElementById('db-status-badge');
+            const statusText = document.getElementById('db-status-text');
+            statusBadge.className = "flex items-center space-x-1.5 bg-amber-50 px-3 py-1.5 rounded-full font-medium text-amber-600";
+            statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation animate-pulse"></i> <span>${msg}</span>`;
+            
+            // Populate fallback dummy score entries
+            localSubmissionBacklog = [
+                { id: "1", name: "Alice Jenkins", score: 18, total: 20, pct: 90, timestamp: Date.now() - 3600000, log: [] },
+                { id: "2", name: "David Miller", score: 14, total: 20, pct: 70, timestamp: Date.now() - 7200000, log: [] },
+                { id: "3", name: "Sophia Taylor", score: 20, total: 20, pct: 100, timestamp: Date.now() - 10800000, log: [] }
+            ];
+            submissionList = [...localSubmissionBacklog];
+            renderSubmissionsTable();
+            computeOverallTeacherStats();
+        }
+
+        function subscribeToRealtimeSubmissions() {
+            if (!databaseOnline || !dbRef) return;
+
+            // Strict collection paths per RULE 1
+            const collectionPath = collection(dbRef, 'artifacts', appId, 'public', 'data', 'scores');
+
+            // No complex orderBy or query filters used here to guarantee perfect performance under RULE 2
+            onSnapshot(collectionPath, (snapshot) => {
+                const results = [];
+                snapshot.forEach((doc) => {
+                    results.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Memory sorting after fetch to strictly adhere to Firestore constraints
+                results.sort((a, b) => b.timestamp - a.timestamp);
+                submissionList = results;
+
+                renderSubmissionsTable();
+                computeOverallTeacherStats();
+            }, (error) => {
+                console.error("Critical error in Firestore subscription snapshot: ", error);
+                showToast("Real-time database sync issue", "fa-solid fa-circle-exclamation");
+            });
+        }
+
+        async function uploadStudentQuizResult(payload) {
+            if (databaseOnline && dbRef) {
+                try {
+                    const collectionPath = collection(dbRef, 'artifacts', appId, 'public', 'data', 'scores');
+                    await addDoc(collectionPath, payload);
+                    showToast("Score securely uploaded to Cloud DB!", "fa-solid fa-circle-check");
+                } catch (err) {
+                    console.error("Critical error uploading data structure to Firestore: ", err);
+                    showToast("Failed to upload to Cloud, score cached locally", "fa-solid fa-triangle-exclamation");
+                    cacheScoreLocally(payload);
+                }
+            } else {
+                cacheScoreLocally(payload);
+            }
+        }
+
+        function cacheScoreLocally(payload) {
+            payload.id = crypto.randomUUID();
+            localSubmissionBacklog.unshift(payload);
+            submissionList = [...localSubmissionBacklog];
+            renderSubmissionsTable();
+            computeOverallTeacherStats();
+            showToast("Quiz submitted! (Saved locally)", "fa-solid fa-circle-info");
+        }
+
+        // Action triggered to reset/delete records (Protected by teacher password confirmation)
+        window.promptResetLedger = async function() {
+            const confirmed = confirm("Are you sure you want to clear all student performance statistics? This action cannot be undone.");
+            if (!confirmed) return;
+
+            if (databaseOnline && dbRef) {
+                try {
+                    const collectionPath = collection(dbRef, 'artifacts', appId, 'public', 'data', 'scores');
+                    const snapshot = await getDocs(collectionPath);
+                    const deletePromises = [];
+                    snapshot.forEach((d) => {
+                        deletePromises.push(deleteDoc(doc(dbRef, 'artifacts', appId, 'public', 'data', 'scores', d.id)));
+                    });
+                    await Promise.all(deletePromises);
+                    showToast("Cloud DB score records cleared successfully!", "fa-solid fa-trash-can");
+                } catch (err) {
+                    console.error("Error clearing scores collection: ", err);
+                    showToast("An error occurred while deleting", "fa-solid fa-circle-exclamation");
+                }
+            } else {
+                localSubmissionBacklog = [];
+                submissionList = [];
+                renderSubmissionsTable();
+                computeOverallTeacherStats();
+                showToast("Local memory ledger cleared!", "fa-solid fa-trash-can");
+            }
+        };
+
+        window.startQuiz = function() {
+            const nameField = document.getElementById('student-name');
+            const name = nameField.value.trim();
+
+            if (!name) {
+                showToast("Please enter your name to register for the quiz.", "fa-solid fa-user");
+                return;
+            }
+
+            activeStudentName = name;
+            currentQuestionIdx = 0;
+            studentAnswers = [];
+
+            // Shift display cards
+            document.getElementById('quiz-setup-card').classList.add('hidden');
+            document.getElementById('quiz-active-card').classList.remove('hidden');
+            document.getElementById('quiz-result-card').classList.add('hidden');
+
+            loadCurrentQuestion();
+        };
+
+        function loadCurrentQuestion() {
+            const currentQ = questionBank[currentQuestionIdx];
+            
+            // Track quiz UI indices
+            document.getElementById('quiz-progress-label').textContent = `Question ${currentQuestionIdx + 1} of 20`;
+            const pctVal = Math.round(((currentQuestionIdx + 1) / 20) * 100);
+            document.getElementById('quiz-progress-pct').textContent = `${pctVal}% Completed`;
+            document.getElementById('quiz-progress-bar').style.width = `${pctVal}%`;
+
+            // Setup Question text markup
+            document.getElementById('question-text').innerHTML = currentQ.sentence.replace('______', '<span class="px-3 py-1 bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-lg mx-1 inline-block">?</span>');
+
+            // Construct choices with elegant buttons
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            const previousAnswer = studentAnswers[currentQuestionIdx]?.selected || null;
+
+            currentQ.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = `w-full p-4 rounded-xl border text-left font-semibold text-sm transition-all flex items-center justify-between group ${
+                    previousAnswer === option 
+                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-100' 
+                    : 'bg-white border-slate-200 hover:border-indigo-500 hover:bg-slate-50 text-slate-700'
+                }`;
+                
+                btn.onclick = () => selectOption(option);
+                btn.innerHTML = `
+                    <span>Choose: <strong class="text-base uppercase ${previousAnswer === option ? 'text-white' : 'text-indigo-600'}">${option}</strong></span>
+                    <i class="fa-solid ${previousAnswer === option ? 'fa-circle-check text-white' : 'fa-circle text-slate-200 group-hover:text-indigo-200'}"></i>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Handle next/skip state configurations
+            const btnNext = document.getElementById('btn-next-question');
+            if (currentQuestionIdx === 19) {
+                btnNext.innerHTML = `<span>Submit Quiz</span> <i class="fa-solid fa-paper-plane"></i>`;
+            } else {
+                btnNext.innerHTML = `<span>Next / Skip</span> <i class="fa-solid fa-arrow-right"></i>`;
+            }
+
+            // Adjust back visibility
+            const btnPrev = document.getElementById('btn-prev-question');
+            if (currentQuestionIdx === 0) {
+                btnPrev.classList.add('invisible');
+            } else {
+                btnPrev.classList.remove('invisible');
+            }
+        }
+
+        function selectOption(opt) {
+            const currentQ = questionBank[currentQuestionIdx];
+            const isCorrect = (opt === currentQ.correct);
+
+            // Save choice state
+            studentAnswers[currentQuestionIdx] = {
+                questionId: currentQ.id,
+                sentence: currentQ.sentence,
+                selected: opt,
+                correct: currentQ.correct,
+                isCorrect: isCorrect,
+                explanation: currentQ.explanation
+            };
+
+            // Re-render choices visually to reflect selection instantly
+            loadCurrentQuestion();
+
+            // Auto-advance with visual micro-timeout for fluid UX
+            setTimeout(() => {
+                if (currentQuestionIdx < 19) {
+                    currentQuestionIdx++;
+                    loadCurrentQuestion();
+                } else {
+                    submitFinalQuizPerformance();
+                }
+            }, 300);
+        }
+
+        window.prevQuestion = function() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                loadCurrentQuestion();
+            }
+        };
+
+        window.nextQuestion = function() {
+            if (currentQuestionIdx < 19) {
+                // If question wasn't answered, mark as unanswered
+                if (!studentAnswers[currentQuestionIdx]) {
+                    const currentQ = questionBank[currentQuestionIdx];
+                    studentAnswers[currentQuestionIdx] = {
+                        questionId: currentQ.id,
+                        sentence: currentQ.sentence,
+                        selected: 'Skipped',
+                        correct: currentQ.correct,
+                        isCorrect: false,
+                        explanation: currentQ.explanation
+                    };
+                }
+                currentQuestionIdx++;
+                loadCurrentQuestion();
+            } else {
+                submitFinalQuizPerformance();
+            }
+        };
+
+        async function submitFinalQuizPerformance() {
+            // Fill any remaining skipped questions
+            for (let i = 0; i < 20; i++) {
+                if (!studentAnswers[i]) {
+                    const currentQ = questionBank[i];
+                    studentAnswers[i] = {
+                        questionId: currentQ.id,
+                        sentence: currentQ.sentence,
+                        selected: 'Skipped',
+                        correct: currentQ.correct,
+                        isCorrect: false,
+                        explanation: currentQ.explanation
+                    };
+                }
+            }
+
+            const correctCount = studentAnswers.filter(a => a.isCorrect).length;
+            const pct = Math.round((correctCount / 20) * 100);
+            
+            let scale = 'Excellent';
+            if (pct < 50) scale = 'Needs Practice';
+            else if (pct < 75) scale = 'Satisfactory';
+            else if (pct < 90) scale = 'Good';
+
+            // Complete student ledger format payload
+            const payload = {
+                name: activeStudentName,
+                score: correctCount,
+                total: 20,
+                pct: pct,
+                scale: scale,
+                timestamp: Date.now(),
+                log: studentAnswers
+            };
+
+            // Switch layout cards
+            document.getElementById('quiz-active-card').classList.add('hidden');
+            document.getElementById('quiz-result-card').classList.remove('hidden');
+
+            // Render stats into scoreboard
+            document.getElementById('result-student-name').textContent = activeStudentName;
+            document.getElementById('result-score').textContent = `${correctCount}/20`;
+            document.getElementById('result-pct').textContent = `${pct}%`;
+            document.getElementById('result-scale').textContent = scale;
+
+            // Generate diagnostic review list
+            buildReviewSheetList();
+
+            // Submit Payload
+            await uploadStudentQuizResult(payload);
+        }
+
+        function buildReviewSheetList() {
+            const listContainer = document.getElementById('mistakes-list-container');
+            listContainer.innerHTML = '';
+
+            studentAnswers.forEach((ans, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = `p-4 rounded-xl border ${ans.isCorrect ? 'bg-emerald-50/50 border-emerald-100' : 'bg-rose-50/50 border-rose-100'} space-y-2`;
+                
+                // Construct visually parsed question sentence
+                const parsedSentence = ans.sentence.replace('______', `<strong class="px-2 py-0.5 rounded text-white ${ans.isCorrect ? 'bg-emerald-600' : 'bg-rose-600'}">${ans.selected}</strong>`);
+
+                wrapper.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <span class="text-xs font-bold ${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'} uppercase">Question ${idx + 1}</span>
+                        <i class="fa-solid ${ans.isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-base"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800">${parsedSentence}</p>
+                    <div class="text-xs space-y-1 pt-1 border-t border-slate-100">
+                        <p class="text-slate-600"><strong>Correct Answer:</strong> <span class="uppercase font-bold text-emerald-700">${ans.correct}</span></p>
+                        <p class="text-slate-500 italic"><strong>Explanation:</strong> ${ans.explanation}</p>
+                    </div>
+                `;
+                listContainer.appendChild(wrapper);
+            });
+        }
+
+        window.toggleMistakes = function() {
+            const sheet = document.getElementById('mistakes-sheet');
+            const btn = document.getElementById('btn-toggle-mistakes');
+            
+            if (sheet.classList.contains('hidden')) {
+                sheet.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> Hide Review Sheet`;
+                sheet.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                sheet.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i> Show Review Sheet`;
+            }
+        };
+
+        window.restartQuiz = function() {
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('mistakes-sheet').classList.add('hidden');
+            document.getElementById('btn-toggle-mistakes').innerHTML = `<i class="fa-solid fa-eye"></i> Show Review Sheet`;
+            
+            // Go to initial config
+            document.getElementById('quiz-setup-card').classList.remove('hidden');
+            document.getElementById('student-name').value = activeStudentName; // Keep the same name to save typing
+        };
+
+        function renderSubmissionsTable() {
+            const tbody = document.getElementById('teacher-scores-tbody');
+            tbody.innerHTML = '';
+
+            const searchTerm = document.getElementById('teacher-search').value.toLowerCase().trim();
+
+            const filteredList = submissionList.filter(student => 
+                student.name.toLowerCase().includes(searchTerm)
+            );
+
+            if (filteredList.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="text-center text-slate-400">
+                        <td colspan="5" class="py-12 text-xs font-semibold">No students found matching your search.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredList.forEach(student => {
+                const dateObj = new Date(student.timestamp);
+                const formatTime = dateObj.toLocaleDateString() + ' ' + dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-4 px-6 text-xs text-slate-400 font-medium">${formatTime}</td>
+                    <td class="py-4 px-6 font-bold text-slate-900">${escapeHtml(student.name)}</td>
+                    <td class="py-4 px-6">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+                            ${student.score} / ${student.total}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm font-semibold text-slate-700">${student.pct}%</span>
+                            <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden hidden sm:block">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: ${student.pct}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6 text-right">
+                        <button onclick="viewStudentAnswersLog('${student.id}')" class="px-3 py-1.5 bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs rounded-lg transition-all">
+                            View Details
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function computeOverallTeacherStats() {
+            const total = submissionList.length;
+            document.getElementById('stat-total-subs').textContent = total;
+
+            if (total === 0) {
+                document.getElementById('stat-avg-score').textContent = "0%";
+                document.getElementById('stat-high-score').textContent = "0/20";
+                document.getElementById('stat-class-grade').textContent = "N/A";
+                return;
+            }
+
+            // Calculations
+            let sumPct = 0;
+            let highest = 0;
+
+            submissionList.forEach(s => {
+                sumPct += s.pct;
+                if (s.score > highest) highest = s.score;
+            });
+
+            const avgPct = Math.round(sumPct / total);
+            document.getElementById('stat-avg-score').textContent = `${avgPct}%`;
+            document.getElementById('stat-high-score').textContent = `${highest}/20`;
+
+            // Visual assessment grade class average
+            let classAssess = 'Weak';
+            if (avgPct >= 85) classAssess = 'Excellent';
+            else if (avgPct >= 70) classAssess = 'Proficient';
+            else if (avgPct >= 50) classAssess = 'Average';
+
+            document.getElementById('stat-class-grade').textContent = classAssess;
+        }
+
+        window.viewStudentAnswersLog = function(studentId) {
+            const record = submissionList.find(s => s.id === studentId);
+            if (!record) return;
+
+            document.getElementById('detail-modal-title').innerHTML = `Details: <strong class="text-indigo-600">${escapeHtml(record.name)}</strong>`;
+            
+            const detailBody = document.getElementById('detail-modal-body');
+            detailBody.innerHTML = '';
+
+            if (!record.log || record.log.length === 0) {
+                detailBody.innerHTML = `<p class="text-center py-6 text-xs text-slate-400">Detailed question trace log not available for this legacy record.</p>`;
+                document.getElementById('student-detail-modal').classList.remove('hidden');
+                return;
+            }
+
+            record.log.forEach((ans, idx) => {
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-xl border ${ans.isCorrect ? 'bg-emerald-50/40 border-emerald-100' : 'bg-rose-50/40 border-rose-100'} space-y-1.5`;
+                
+                const highlightedSentence = ans.sentence.replace('______', `<strong class="px-2 py-0.5 rounded text-white ${ans.isCorrect ? 'bg-emerald-600' : 'bg-rose-600'}">${ans.selected}</strong>`);
+
+                item.innerHTML = `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-500">Question ${idx + 1}</span>
+                        <span class="font-semibold ${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${ans.isCorrect ? 'Correct' : 'Incorrect'}</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800">${highlightedSentence}</p>
+                    <p class="text-xs text-slate-500 italic">Correction: Expects <strong>${ans.correct}</strong>. ${ans.explanation}</p>
+                `;
+                detailBody.appendChild(item);
+            });
+
+            document.getElementById('student-detail-modal').classList.remove('hidden');
+        };
+
+        let activeTab = 'lesson';
+
+        window.switchTab = function(target) {
+            // Hide all tabs
+            document.getElementById('tab-lesson').classList.add('hidden');
+            document.getElementById('tab-practice').classList.add('hidden');
+            document.getElementById('tab-teacher').classList.add('hidden');
+
+            // Reset navigation active styles
+            const tabs = ['lesson', 'practice', 'teacher'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`btn-tab-${t}`);
+                btn.className = "flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900";
+            });
+
+            // Show targets
+            document.getElementById(`tab-${target}`).classList.remove('hidden');
+            const targetBtn = document.getElementById(`btn-tab-${target}`);
+            targetBtn.className = "flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-white text-indigo-700 shadow-sm";
+
+            activeTab = target;
+        };
+
+        window.openTeacherAuthModal = function() {
+            // If already validated in this session, skip modal authentication
+            if (sessionStorage.getItem('teacher_session_verified') === 'true') {
+                switchTab('teacher');
+                return;
+            }
+
+            document.getElementById('teacher-auth-modal').classList.remove('hidden');
+            document.getElementById('teacher-password').focus();
+            document.getElementById('teacher-auth-error').classList.add('hidden');
+        };
+
+        window.closeTeacherAuthModal = function() {
+            document.getElementById('teacher-auth-modal').classList.add('hidden');
+            document.getElementById('teacher-password').value = '';
+        };
+
+        window.verifyTeacherPassword = function() {
+            const passField = document.getElementById('teacher-password');
+            const errorMsg = document.getElementById('teacher-auth-error');
+
+            if (passField.value === '1717') {
+                // Verified successfully!
+                sessionStorage.setItem('teacher_session_verified', 'true');
+                closeTeacherAuthModal();
+                switchTab('teacher');
+                showToast("Authorized Access granted!", "fa-solid fa-circle-check");
+            } else {
+                errorMsg.classList.remove('hidden');
+                passField.value = '';
+                passField.focus();
+            }
+        };
+
+        window.closeStudentDetailModal = function() {
+            document.getElementById('student-detail-modal').classList.add('hidden');
+        };
+
+        // Utility alert toast instead of using alerts
+        function showToast(message, iconClass = "fa-solid fa-info-circle") {
+            const toast = document.getElementById('custom-toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
+
+            icon.className = iconClass;
+            text.textContent = message;
+
+            // Animate In
+            toast.className = "fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm transform translate-y-0 opacity-100 transition-all duration-300 pointer-events-auto";
+
+            // Trigger Out after delay
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none";
+            }, 3000);
+        }
+
+        // Checkpoint game actions
+        window.checkCheckpoint = function(button, chosenOption, feedbackMsg) {
+            const p = button.parentNode.nextElementSibling;
+            p.classList.remove('hidden');
+            p.textContent = feedbackMsg;
+
+            if (feedbackMsg.startsWith('Correct')) {
+                p.className = "checkpoint-feedback text-xs mt-3 font-semibold text-emerald-600";
+                button.className = "flex-1 py-1.5 text-xs font-bold bg-emerald-500 text-white rounded-lg border border-emerald-500 transition-all";
+                // Disable other options in siblings
+                button.parentNode.children[0].disabled = true;
+                button.parentNode.children[1].disabled = true;
+            } else {
+                p.className = "checkpoint-feedback text-xs mt-3 font-semibold text-rose-500";
+                button.className = "flex-1 py-1.5 text-xs font-bold bg-rose-500 text-white rounded-lg border border-rose-500 transition-all";
+            }
+        };
+
+        // Helper to avoid security escaping pitfalls
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            initializeDatabaseConnection();
+        };
+
+    </script>
+</body>
+</html>
